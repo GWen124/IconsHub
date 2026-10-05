@@ -14391,6 +14391,18 @@
       "course": ""
     },
     {
+      "name": "upilot-1",
+      "type": "png",
+      "ext": ".png",
+      "course": ""
+    },
+    {
+      "name": "upilot-2",
+      "type": "png",
+      "ext": ".png",
+      "course": ""
+    },
+    {
       "name": "upsnap-1",
       "type": "png",
       "ext": ".png",
@@ -16452,6 +16464,18 @@
     },
     {
       "name": "unlock-music-1",
+      "type": "png",
+      "ext": ".png",
+      "course": ""
+    },
+    {
+      "name": "upilot-1",
+      "type": "png",
+      "ext": ".png",
+      "course": ""
+    },
+    {
+      "name": "upilot-2",
       "type": "png",
       "ext": ".png",
       "course": ""
