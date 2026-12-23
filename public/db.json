@@ -24641,6 +24641,12 @@
       "course": ""
     },
     {
+      "name": "Steam_B",
+      "type": "png",
+      "ext": ".png",
+      "course": ""
+    },
+    {
       "name": "Streaming",
       "type": "png",
       "ext": ".png",
@@ -25512,12 +25518,6 @@
     },
     {
       "name": "stash",
-      "type": "png",
-      "ext": ".png",
-      "course": ""
-    },
-    {
-      "name": "steam",
       "type": "png",
       "ext": ".png",
       "course": ""
