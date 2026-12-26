@@ -149,7 +149,8 @@ import { formatCopyrightYear, type CopyrightConfig } from "../utils/copyright";
 export default defineComponent({
 	setup() {
 		const {toClipboard} = clipboard3();
-		const cdnValue = ref(true);
+		// CDN 线路已停用，复制按钮固定生成当前站点的直连地址
+		const cdnValue = ref(false);
 		
 		// 应用配置
 		const appConfig = ref<AppConfig>({
@@ -340,30 +341,15 @@ export default defineComponent({
 		 * @Description 复制图标链接
 		 */
 		async function copyIconUrl(url: string) {
-			let currenturl = window.location.href;
-			let iconurl = data.publicPath + "icon/" + url;
-			// let iconurlCdn = "https://cdn.jsdelivr.net/gh/GWen124/MyIcons@main/dist/" + "icon/" + url; // CDN Url
-			let iconurlCdn = "https://cdn.jsdelivr.net/gh/GWen124/MyIcons@Web/" + "icon/" + url; // CDN Url
-			// let iconurlCdn = "https://cdn.gw124.top/https://raw.githubusercontent.com/GWen124/MyIcons/refs/heads/Web/icon/" + url; // 套 CF
-				
-				// 备用 CDN Url
-			// fastly.jsdelivr.net
-			// gcore.jsdelivr.net
-			// testingcf.jsdelivr.net
-			
-			// 自建 CF 加速转发
-			// https://cdn.gw124.top/https://raw.githubusercontent.com/GWen124/MyIcons/refs/heads/Web/icon/ + url
-			// https://cdn.gw124.top/https://raw.githubusercontent.com/GWen124/MyIcons/refs/heads/Web/icon/CMS/Halo_E.png
-			let fullurl = currenturl.substr(0, currenturl.length - 2) + iconurl; // 本地 Url
-			
-			console.log('图片文件全称(url): ', url);
-			console.log('当前环境路径(本地) currenturl: ', currenturl);
-			console.log('图片文件路径(iconurl): ', iconurl);
-			console.log('CDN 拼接后的路径(iconurlCdn): ', iconurlCdn);
-			console.log('当前环境拼接后的路径(fullurl): ', fullurl);
-			await toClipboard(cdnValue.value ? iconurlCdn : fullurl);
+			// 逐段编码分类名与文件名，空格、“+”、“&”、括号等字符不会截断直连地址
+			const encodedPath = url.split('/').map((segment) => encodeURIComponent(segment)).join('/');
+			const iconurl = data.publicPath + 'icon/' + encodedPath;
+			// 以当前页面地址解析为绝对地址，兼容根路径与子路径部署（hash 路由不影响解析）
+			const fullurl = new URL(iconurl, window.location.href).href;
+			console.log('图标直连地址: ', fullurl);
+			await toClipboard(fullurl);
 			ElMessage({
-				message: "图标链接复制成功",
+				message: "图标直连地址复制成功",
 				type: "success",
 			});
 		}
